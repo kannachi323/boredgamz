@@ -10,6 +10,7 @@ export default defineConfig({
     strictPort: true,
   },
   resolve: {
-    dedupe: ["react", "react-dom", "yjs", "y-protocols", "lib0"],
+    preserveSymlinks: true,
+    dedupe: ["react", "react-dom", "lucide-react", "yjs", "y-protocols", "lib0"],
   },
 });

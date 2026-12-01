@@ -3,7 +3,9 @@ import { pick, seeded, shuffle, type Random } from "./random";
 export type Suit = "dots" | "bamboo" | "characters";
 
 export type Face =
-  | { kind: Suit; rank: number }
+  | { kind: "dots"; rank: number }
+  | { kind: "bamboo"; rank: number }
+  | { kind: "characters"; rank: number }
   | { kind: "wind"; name: "east" | "south" | "west" | "north" }
   | { kind: "dragon"; name: "red" | "green" | "white" }
   | { kind: "season"; name: "spring" | "summer" | "autumn" | "winter" }

@@ -269,7 +269,7 @@ function InviteMenu({ game, tableId }: { game: string; tableId: string }) {
   const invite = (member: Member) => {
     misty.chat.notify(member.user_id, `${me.name} saved you a seat at ${game}`, { path: "/table", params: { id: tableId } }).then(
       () => notify({ message: `Invited ${member.name}` }),
-      () => notify({ message: `${member.name} couldn't be invited.`, tone: "danger" }),
+      () => notify({ message: `${member.name} couldn't be invited.`, tone: "error" }),
     );
   };
   return (

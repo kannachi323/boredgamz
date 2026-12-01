@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cellName } from "../games/grid";
 import { sounds } from "../ui/sound";
 import type { BoardProps } from "./types";
@@ -18,7 +18,7 @@ export function GomokuBoard({ state, canMove, onAct, look }: BoardProps) {
     heard.current = count;
   }, [count]);
 
-  const pointAt = (event: ReactPointerEvent) => {
+  const pointAt = (event: { clientX: number; clientY: number }) => {
     const box = boardRef.current?.getBoundingClientRect();
     if (!box) return null;
     const x = Math.round(((event.clientX - box.left) / box.width) * (n + 1)) - 1;

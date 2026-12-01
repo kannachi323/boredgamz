@@ -150,7 +150,7 @@ function initial(setup: Setup): TableState {
 
 export function replay(setup: Setup, actions: Action[]): TableState {
   const state = initial(setup);
-  let chess: Chess | null = null;
+  const engine: { chess: Chess | null } = { chess: null };
 
   const isAgent = (seat: Seat | null) => seat !== null && Boolean(state.seats[seat]?.agent);
   const bestOf = setup.game === "chess" || setup.game === "mahjong" ? 1 : Math.max(1, setup.bestOf);
@@ -188,7 +188,8 @@ export function replay(setup: Setup, actions: Action[]): TableState {
     state.turnSince = at;
     const first: Seat = state.round % 2 === 1 ? 0 : 1;
     if (setup.game === "chess") {
-      chess = new Chess();
+      const chess = new Chess();
+      engine.chess = chess;
       const clock = chessClocks[setup.mode] ?? null;
       state.chess = {
         fen: chess.fen(),
@@ -345,8 +346,9 @@ export function replay(setup: Setup, actions: Action[]): TableState {
             state.turn = other(seat);
             state.turnSince = at;
           }
-        } else if (state.chess && chess && action.from && action.to) {
+        } else if (state.chess && engine.chess && action.from && action.to) {
           const c = state.chess;
+          const chess = engine.chess;
           let move;
           try {
             move = chess.move({ from: action.from, to: action.to, promotion: action.promotion || "q" });

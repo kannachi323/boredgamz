@@ -57,7 +57,7 @@ export function NewTableDialog({
       onCreated(id);
       onClose();
     } catch (reason) {
-      notify({ message: reason instanceof Error ? reason.message : "The table couldn't be made.", tone: "danger" });
+      notify({ message: reason instanceof Error ? reason.message : "The table couldn't be made.", tone: "error" });
       setBusy(false);
     }
   };
