@@ -1,7 +1,7 @@
 {
-  "name": "boredgamz-web",
+  "name": "boredgamz",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,32 +9,34 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.app.json --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
+    "@misty/sdk": "file:../../../misty-org/misty-sdk/packages/sdk",
+    "@misty/ui": "file:../../../misty-org/misty-ui",
     "chess.js": "^1.4.0",
-    "lucide-react": "^0.553.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^7.1.1",
-    "zustand": "^5.0.8"
+    "lib0": "^0.2.120",
+    "lucide-react": "^1.63.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.27"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@tailwindcss/vite": "^4.3.1",
     "@types/node": "^22.10.6",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "@typescript-eslint/scope-manager": "^8.64.0",
-    "@vitejs/plugin-react-swc": "^3.5.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.17.0",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "typescript": "~5.6.2",
+    "tailwindcss": "^4.3.1",
+    "typescript": "5.9.3",
     "typescript-eslint": "^8.64.0",
-    "vite": "^6.0.5",
-    "vitest": "^4.0.8"
+    "vite": "^7.3.6",
+    "vitest": "^4.1.11"
   }
 }

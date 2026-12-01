@@ -1,0 +1,11 @@
+BoredGamz
+Copyright (c) 2026 Matthew Chen. MIT License, see LICENSE.
+
+BoredGamz includes or builds on:
+
+- chess.js, Copyright (c) 2025 Jeff Hlywa, BSD 2-Clause License (https://github.com/jhlywa/chess.js)
+- Yjs, y-protocols and lib0, Copyright (c) Kevin Jahns, MIT License (https://github.com/yjs)
+- Lucide, Copyright (c) Lucide Contributors, ISC License (https://lucide.dev)
+- @misty/ui and @misty/sdk, Copyright (c) misty-org, MIT License (https://github.com/misty-org)
+
+The board textures, the chess pieces, the lobby banner and the app icon in app/public/art were made for BoredGamz.

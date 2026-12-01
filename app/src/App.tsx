@@ -1,19 +1,30 @@
-import { useEffect } from "react";
-import { Outlet } from "react-router-dom";
-import { AppLayout } from "./Layout";
-import { useAuthStore } from "./stores/useAuthStore";
+import type { Route } from "@misty/sdk";
+import { useEffect, useState } from "react";
+import { useMisty } from "./tables/hooks";
+import { Lobby } from "./ui/Lobby";
+import { TableSheet } from "./ui/TableSheet";
 
-function App() {
-  const initialize = useAuthStore((state) => state.initialize);
-  const status = useAuthStore((state) => state.status);
+export const OPEN_TABLE = "boredgamz:open-table";
+
+export default function App() {
+  const { misty } = useMisty();
+  const [route, setRoute] = useState<Route>(() => misty.route());
+
+  useEffect(() => misty.onRoute(setRoute), [misty]);
+
+  const open = (tableId: string | null) => {
+    const next: Route = tableId ? { path: "/table", params: { id: tableId } } : { path: "/", params: {} };
+    setRoute((current) => (current.path === next.path && current.params.id === next.params.id ? current : next));
+    void misty.navigate(next);
+  };
+
   useEffect(() => {
-    void initialize();
-  }, [initialize]);
-  return (
-    <AppLayout>
-      {status === "checking" ? <div className="loading" role="status" aria-label="Loading"><span className="spinner" /></div> : <Outlet />}
-    </AppLayout>
-  );
-}
+    const follow = (event: Event) => open((event as CustomEvent<string | null>).detail);
+    window.addEventListener(OPEN_TABLE, follow);
+    return () => window.removeEventListener(OPEN_TABLE, follow);
+  });
 
-export default App;
+  const tableId = route.path === "/table" ? route.params.id : undefined;
+  if (tableId) return <TableSheet key={tableId} tableId={tableId} onOpen={open} />;
+  return <Lobby onOpen={open} />;
+}

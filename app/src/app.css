@@ -1,0 +1,15 @@
+@import "tailwindcss" source("./");
+@import "@misty/ui/styles.css";
+@import "./boards/boards.css";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-pane);
+  overflow: hidden;
+}

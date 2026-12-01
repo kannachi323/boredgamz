@@ -1,0 +1,688 @@
+/* BoredGamz boards: content artwork, drawn the same in both themes. Everything around them comes from @misty/ui. */
+
+.board-stage {
+  container-type: size;
+}
+
+.board-fit {
+  --fit: min(calc(100cqw - 24px), calc(100cqh - 24px));
+}
+
+.board-lift {
+  filter: drop-shadow(0 22px 30px rgb(0 0 0 / 0.42)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.32));
+}
+
+:root[data-theme="light"] .board-lift {
+  filter: drop-shadow(0 18px 26px rgb(40 30 20 / 0.2)) drop-shadow(0 3px 5px rgb(40 30 20 / 0.16));
+}
+
+.sheet-glow {
+  background:
+    radial-gradient(ellipse 60% 55% at 22% -5%, rgb(255 184 110 / 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 110%, rgb(255 160 90 / 0.04), transparent 70%),
+    var(--color-pane);
+}
+
+:root[data-theme="light"] .sheet-glow {
+  background: radial-gradient(ellipse 60% 55% at 22% -5%, rgb(255 184 110 / 0.14), transparent 70%), var(--color-pane);
+}
+
+/* chess */
+
+.chess-frame {
+  width: var(--fit);
+  height: var(--fit);
+  max-width: 980px;
+  max-height: 980px;
+  padding: calc(var(--fit) * 0.035);
+  border-radius: 12px;
+  background: url("/art/walnut.jpg") center / 340px;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.06), inset 0 -3px 0 rgb(0 0 0 / 0.35);
+}
+
+.chess-frame[data-look="sage"] {
+  --sq-light: #e7ead9;
+  --sq-dark: #7d9466;
+}
+
+.chess-frame[data-look="slate"] {
+  --sq-light: #d9dde2;
+  --sq-dark: #6c7886;
+}
+
+.chess-frame[data-look="paper"] {
+  --sq-light: #f3f1ea;
+  --sq-dark: #bdb6a6;
+}
+
+.chess-frame[data-look="sage"],
+.chess-frame[data-look="slate"],
+.chess-frame[data-look="paper"] {
+  background: color-mix(in srgb, var(--sq-dark) 55%, #1b1712);
+}
+
+.chess-frame[data-look="sage"] .chess__square,
+.chess-frame[data-look="slate"] .chess__square,
+.chess-frame[data-look="paper"] .chess__square {
+  filter: none;
+}
+
+.chess-frame[data-look="sage"] .chess__square.is-light,
+.chess-frame[data-look="slate"] .chess__square.is-light,
+.chess-frame[data-look="paper"] .chess__square.is-light {
+  background: var(--sq-light);
+}
+
+.chess-frame[data-look="sage"] .chess__square.is-dark,
+.chess-frame[data-look="slate"] .chess__square.is-dark,
+.chess-frame[data-look="paper"] .chess__square.is-dark {
+  background: var(--sq-dark);
+}
+
+.chess-frame[data-look="sage"] .chess__square.is-light .chess__coord,
+.chess-frame[data-look="slate"] .chess__square.is-light .chess__coord,
+.chess-frame[data-look="paper"] .chess__square.is-light .chess__coord {
+  color: var(--sq-dark);
+}
+
+.chess-frame[data-look="sage"] .chess__square.is-dark .chess__coord,
+.chess-frame[data-look="slate"] .chess__square.is-dark .chess__coord,
+.chess-frame[data-look="paper"] .chess__square.is-dark .chess__coord {
+  color: var(--sq-light);
+}
+
+.chess {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.35);
+  touch-action: none;
+  user-select: none;
+}
+
+.chess__square {
+  position: relative;
+}
+
+.chess__square.is-light {
+  background: url("/art/kaya.jpg") center / 300px;
+  filter: saturate(0.55) brightness(1.12);
+}
+
+.chess__square.is-dark {
+  background: url("/art/walnut.jpg") center / 300px;
+  filter: saturate(0.9) brightness(1.25);
+}
+
+.chess__square.is-last::after,
+.chess__square.is-picked::after,
+.chess__square.is-check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.chess__square.is-last::after {
+  background: rgb(255 206 70 / 0.5);
+}
+
+.chess__square.is-picked::after {
+  background: rgb(120 170 255 / 0.45);
+}
+
+.chess__square.is-check::after {
+  background: radial-gradient(circle, rgb(255 70 50 / 0.85) 0%, rgb(255 70 50 / 0.35) 45%, transparent 72%);
+}
+
+.chess__coord {
+  position: absolute;
+  z-index: 1;
+  font-size: max(9px, calc(var(--fit) * 0.016));
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.chess__coord--file {
+  right: 4px;
+  bottom: 2px;
+}
+
+.chess__coord--rank {
+  left: 4px;
+  top: 2px;
+}
+
+.chess__square.is-light .chess__coord {
+  color: #6b4a2c;
+}
+
+.chess__square.is-dark .chess__coord {
+  color: #f3e4c7;
+}
+
+.chess__target {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.chess__target::before {
+  content: "";
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgb(20 16 10 / 0.32);
+}
+
+.chess__target.is-capture::before {
+  width: 88%;
+  height: 88%;
+  background: none;
+  border: calc(var(--fit) * 0.008) solid rgb(20 16 10 / 0.34);
+  box-sizing: border-box;
+}
+
+.chess__piece {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: left 0.28s cubic-bezier(0.3, 0.7, 0.2, 1), top 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+  cursor: default;
+}
+
+.chess__piece.is-mine {
+  cursor: grab;
+}
+
+.chess__piece.is-dragging {
+  z-index: 20;
+  transition: none;
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+/* connect four */
+
+.c4 {
+  --size: min(calc(100cqw - 24px), calc((100cqh - 24px) * 7 / 7.4));
+  width: var(--size);
+  max-width: 960px;
+  position: relative;
+  padding-top: calc(var(--size) / var(--columns) * 0.95);
+}
+
+.c4__hover {
+  position: absolute;
+  top: 0;
+  width: calc(100% / var(--columns));
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transition: left 0.12s, opacity 0.15s;
+}
+
+.c4__grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--columns) / var(--rows);
+}
+
+.c4__discs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.c4__rack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.c4__columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+}
+
+.c4__column {
+  all: unset;
+  cursor: pointer;
+}
+
+.c4__column:disabled {
+  cursor: default;
+}
+
+.disc {
+  position: absolute;
+  width: calc(100% / var(--columns) * 0.8);
+  height: calc(100% / var(--rows) * 0.8);
+  border-radius: 50%;
+}
+
+.c4__hover .disc {
+  position: static;
+  width: 78%;
+  height: 78%;
+  opacity: 0.9;
+}
+
+.disc.is-red {
+  background: radial-gradient(circle at 36% 32%, #ff9a85 0%, #e8452f 38%, #b52a1b 78%, #8d1d12 100%);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.12), inset 0 0 0 6px rgb(255 255 255 / 0.06);
+}
+
+.disc.is-yellow {
+  background: radial-gradient(circle at 36% 32%, #fff4b8 0%, #f7cd3b 38%, #d9a514 78%, #a87b06 100%);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.1), inset 0 0 0 6px rgb(255 255 255 / 0.1);
+}
+
+.disc.is-dropping {
+  animation: disc-drop var(--drop-time) cubic-bezier(0.45, 0, 0.9, 0.5) both;
+}
+
+.disc.is-winning {
+  animation: disc-win 1.1s ease-in-out infinite;
+}
+
+@keyframes disc-drop {
+  from { transform: translateY(var(--drop-from)); }
+  80% { transform: translateY(0); }
+  90% { transform: translateY(-7%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes disc-win {
+  50% { filter: brightness(1.35); }
+}
+
+/* gomoku */
+
+.goban {
+  --goban-line: #3d2a12;
+  width: var(--fit);
+  height: var(--fit);
+  max-width: 980px;
+  max-height: 980px;
+  border-radius: 6px;
+  position: relative;
+  background: url("/art/kaya.jpg") center / 420px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25), inset 0 -4px 0 rgb(120 70 10 / 0.35);
+  cursor: pointer;
+}
+
+.goban[data-look="walnut"] {
+  --goban-line: #f0dcc0;
+  background: url("/art/walnut.jpg") center / 420px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 -4px 0 rgb(0 0 0 / 0.35);
+}
+
+.goban[data-look="slate"] {
+  --goban-line: #24272a;
+  background: linear-gradient(160deg, #9a9fa2, #7f8487);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / 0.25);
+}
+
+.goban__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stone {
+  position: absolute;
+  width: calc(var(--fit) / (var(--n) + 1) * 0.94);
+  height: calc(var(--fit) / (var(--n) + 1) * 0.94);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.stone.is-black {
+  background: radial-gradient(circle at 34% 30%, #6b6e74 0%, #2b2d31 30%, #111214 70%, #050506 100%);
+  box-shadow: 1px 3px 3px rgb(0 0 0 / 0.45);
+}
+
+.stone.is-white {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #f3f1ea 35%, #d9d5ca 80%, #bdb8ab 100%);
+  box-shadow: 1px 3px 3px rgb(0 0 0 / 0.35);
+}
+
+.stone.is-new {
+  animation: stone-place 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.stone.is-ghost {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.stone.is-last::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  border: 2px solid #e0533f;
+}
+
+.stone.is-winning {
+  box-shadow: 0 0 0 3px #f2c440, 1px 3px 3px rgb(0 0 0 / 0.45);
+}
+
+@keyframes stone-place {
+  from { transform: translate(-50%, -50%) scale(1.25); opacity: 0.4; }
+}
+
+/* tic-tac-toe */
+
+.ttt {
+  width: var(--fit);
+  height: var(--fit);
+  max-width: 820px;
+  max-height: 820px;
+  border-radius: 14px;
+  position: relative;
+  background: #f6f1e6 url("/art/kaya.jpg") center / 600px;
+  background-blend-mode: soft-light;
+}
+
+.ttt svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ttt__cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+}
+
+.ttt__cell {
+  all: unset;
+  cursor: pointer;
+}
+
+.ttt__cell:disabled {
+  cursor: default;
+}
+
+.ink {
+  fill: none;
+  stroke-linecap: round;
+  animation: ink-draw 0.3s ease-out both;
+}
+
+.ink--grid {
+  stroke: #3a2c1e;
+  stroke-width: 7;
+  stroke-dasharray: 400;
+  --dash: 400;
+  animation-duration: 0.5s;
+}
+
+.ink--x {
+  stroke: #2b3f8c;
+  stroke-width: 9;
+  stroke-dasharray: 90;
+  --dash: 90;
+  animation-duration: 0.22s;
+}
+
+.ink--o {
+  stroke: #c2412d;
+  stroke-width: 9;
+  stroke-dasharray: 200;
+  --dash: 200;
+  animation-duration: 0.35s;
+}
+
+.ink--strike {
+  stroke: #1b1712;
+  stroke-width: 6;
+  stroke-dasharray: 500;
+  --dash: 500;
+  opacity: 0.85;
+  animation-duration: 0.4s;
+  animation-delay: 0.1s;
+}
+
+.ink.is-still {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+@keyframes ink-draw {
+  from { stroke-dashoffset: var(--dash, 400); }
+  to { stroke-dashoffset: 0; }
+}
+
+/* mahjong */
+
+.felt {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: url("/art/felt.jpg") center / 512px;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.35);
+}
+
+.felt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgb(0 0 0 / 0.45) 100%);
+  pointer-events: none;
+}
+
+.mj {
+  position: absolute;
+  z-index: 1;
+}
+
+.mj-tile {
+  all: unset;
+  position: absolute;
+  width: var(--tw);
+  height: var(--th);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.mj-tile__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #fffdf6 0%, #f4ecd9 55%, #e6dcc4 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(160 140 100 / 0.5),
+    4px 5px 0 0 #c9b48a,
+    4px 5px 0 1px rgb(100 80 40 / 0.5),
+    6px 9px 10px rgb(0 0 0 / 0.4);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.mj-tile__body::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 5px;
+  border: 1px solid rgb(160 140 100 / 0.25);
+}
+
+.mj-tile.is-blocked {
+  cursor: default;
+}
+
+.mj-tile.is-blocked .mj-tile__body {
+  filter: brightness(0.93) saturate(0.9);
+}
+
+.mj-tile.is-picked .mj-tile__body {
+  background: linear-gradient(160deg, #fff6c8 0%, #f6dc84 60%, #e8c25c 100%);
+}
+
+.mj-tile.is-hint .mj-tile__body {
+  animation: tile-hint 1s ease-in-out infinite;
+}
+
+.mj-tile.is-going {
+  animation: tile-out 0.45s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+
+.mj-tile.is-shaking {
+  animation: tile-shake 0.3s;
+}
+
+.mj-face {
+  width: 74%;
+  height: 80%;
+}
+
+@keyframes tile-hint {
+  50% { filter: brightness(1.15) drop-shadow(0 0 8px #ffe38a); }
+}
+
+@keyframes tile-out {
+  to { transform: translateY(-40px) scale(0.7) rotate(var(--turn, 8deg)); opacity: 0; }
+}
+
+@keyframes tile-shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* covers */
+
+.cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover--chess {
+  background: url("/art/walnut.jpg") center / 300px;
+}
+
+.cover__squares {
+  position: absolute;
+  inset: 12% 18%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.4);
+}
+
+.cover__squares .is-light {
+  background: url("/art/kaya.jpg") center / 200px;
+  filter: saturate(0.55) brightness(1.12);
+}
+
+.cover__squares .is-dark {
+  background: url("/art/walnut.jpg") center / 200px;
+  filter: brightness(1.25);
+}
+
+.cover__piece {
+  position: absolute;
+  height: 46%;
+}
+
+.cover__piece--knight {
+  left: 22%;
+  top: 28%;
+}
+
+.cover__piece--king {
+  right: 20%;
+  top: 14%;
+  height: 50%;
+}
+
+.cover--c4 {
+  background: linear-gradient(160deg, #2a3c6e, #141b33);
+}
+
+.cover--gomoku {
+  background: url("/art/kaya.jpg") center / 300px;
+}
+
+.cover--ttt {
+  background: #f6f1e6 url("/art/kaya.jpg") center / 400px;
+  background-blend-mode: soft-light;
+}
+
+.cover--mahjong {
+  background: url("/art/felt.jpg") center / 300px;
+  display: grid;
+  place-items: center;
+}
+
+.cover__tiles {
+  display: flex;
+  gap: 4px;
+  transform: rotate(-4deg);
+}
+
+.cover__tiles span {
+  width: 34px;
+  height: 46px;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #fffdf6, #e6dcc4);
+  box-shadow: 3px 4px 0 #c9b48a, 4px 7px 8px rgb(0 0 0 / 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.cover__tiles .mj-face {
+  width: 82%;
+  height: 82%;
+}
+
+.game-card__cover,
+.table-card__cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.table-card__cover {
+  aspect-ratio: auto;
+  height: 7.5rem;
+  border-radius: 9px;
+}
+
+.game-card:hover .game-card__cover {
+  transform: translateY(-3px);
+}

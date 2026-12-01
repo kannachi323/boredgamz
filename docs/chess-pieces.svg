@@ -1,0 +1,100 @@
+<svg viewBox="0 0 1024 688" width="1024" height="688" xmlns="http://www.w3.org/2000/svg">
+  <title>Classic diagram chess pieces</title>
+  <desc>Two evenly spaced rows of king, queen, rook, bishop, left-facing knight and pawn. White pieces above black pieces, on a transparent background.</desc>
+  <g id="white-pieces" fill="#ffffff" stroke="#151515" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <g id="white-king" transform="translate(92 58)">
+      <path d="M-9 57V36H-26V19H-9V2H9V19H26V36H9V57Z" />
+      <path d="M-32 151C-34 127-55 112-59 94C-66 65-29 54-11 64C-15 47 15 47 11 64C29 54 66 65 59 94C55 112 34 127 32 151Z" />
+      <path d="M-28 165C-28 194-37 213-49 225L-49 233H49V225C37 213 28 194 28 165Z" />
+      <rect x="-40" y="146" width="80" height="20" rx="10" />
+      <path d="M-49 232C-64 237-69 250-61 260H61C69 250 64 237 49 232Z" />
+    </g>
+    <g id="white-queen" transform="translate(260 58)">
+      <path d="M-41 153C-51 134-58 111-61 89L-39 109L-34 73L-14 108L0 61L14 108L34 73L39 109L61 89C58 111 51 134 41 153Z" />
+      <circle cx="-61" cy="86" r="9" />
+      <circle cx="-34" cy="70" r="9" />
+      <circle cx="0" cy="57" r="10" />
+      <circle cx="34" cy="70" r="9" />
+      <circle cx="61" cy="86" r="9" />
+      <path d="M-28 167C-29 196-36 212-49 225V233H49V225C36 212 29 196 28 167Z" />
+      <rect x="-42" y="149" width="84" height="20" rx="10" />
+      <path d="M-49 232C-64 237-69 250-61 260H61C69 250 64 237 49 232Z" />
+    </g>
+    <g id="white-rook" transform="translate(428 58)">
+      <path d="M-40 111C-32 151-33 192-49 217V228H49V217C33 192 32 151 40 111Z" />
+      <path d="M-55 64H-30V83H-11V64H11V83H30V64H55V105L41 116H-41L-55 105Z" />
+      <path d="M-49 228C-64 234-69 250-61 260H61C69 250 64 234 49 228Z" />
+    </g>
+    <g id="white-bishop" transform="translate(596 58)">
+      <circle cx="0" cy="48" r="13" />
+      <path d="M-27 153C-61 139-48 110-29 84C-20 72-9 62 0 55C9 62 20 72 29 84C48 110 61 139 27 153Z" />
+      <path d="M15 89L-13 134" fill="none" />
+      <path d="M-24 168C-27 198-35 214-46 226V234H46V226C35 214 27 198 24 168Z" />
+      <rect x="-35" y="150" width="70" height="20" rx="10" />
+      <path d="M-46 233C-61 237-67 250-59 260H59C67 250 61 237 46 233Z" />
+    </g>
+    <g id="white-knight" transform="translate(764 58)">
+      <path d="M-12 60C27 54 60 82 68 119L59 117C73 137 76 158 72 177L64 173C66 195 57 215 43 230H-45C-62 214-44 190-24 168C-15 157-9 146-7 134L-25 137C-39 139-43 161-61 157C-76 154-81 143-73 130L-51 103C-39 84-36 75-22 68L-24 45C-6 50 1 62 2 73" />
+      <path d="M2 73C37 81 56 114 53 153C52 184 37 211 49 230" fill="none" />
+      <path d="M-25 137C-13 139-2 131 1 121" fill="none" />
+      <path d="M-75 150L-64 140" fill="none" />
+      <ellipse cx="-33" cy="100" rx="6" ry="4" transform="rotate(-35 -33 100)" fill="#151515" stroke="none" />
+      <path d="M-45 232C-61 237-67 250-59 260H59C67 250 61 237 45 232Z" />
+    </g>
+    <g id="white-pawn" transform="translate(932 58)">
+      <path d="M-22 166C-23 193-30 214-44 227V234H44V227C30 214 23 193 22 166Z" />
+      <circle cx="0" cy="117" r="34" />
+      <rect x="-36" y="149" width="72" height="20" rx="10" />
+      <path d="M-44 233C-59 238-65 250-57 260H57C65 250 59 238 44 233Z" />
+    </g>
+  </g>
+  <g id="black-pieces" fill="#151515" stroke="#151515" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <g id="black-king" transform="translate(92 378)">
+      <path d="M-9 57V36H-26V19H-9V2H9V19H26V36H9V57Z" />
+      <path d="M-32 151C-34 127-55 112-59 94C-66 65-29 54-11 64C-15 47 15 47 11 64C29 54 66 65 59 94C55 112 34 127 32 151Z" />
+      <path d="M-28 165C-28 194-37 213-49 225L-49 233H49V225C37 213 28 194 28 165Z" />
+      <rect x="-40" y="146" width="80" height="20" rx="10" />
+      <path d="M-49 232C-64 237-69 250-61 260H61C69 250 64 237 49 232Z" />
+      <path d="M-32 147H32M-31 166H31M-49 232H49" fill="none" stroke="#ffffff" stroke-width="3.5" />
+    </g>
+    <g id="black-queen" transform="translate(260 378)">
+      <path d="M-41 153C-51 134-58 111-61 89L-39 109L-34 73L-14 108L0 61L14 108L34 73L39 109L61 89C58 111 51 134 41 153Z" />
+      <circle cx="-61" cy="86" r="9" />
+      <circle cx="-34" cy="70" r="9" />
+      <circle cx="0" cy="57" r="10" />
+      <circle cx="34" cy="70" r="9" />
+      <circle cx="61" cy="86" r="9" />
+      <path d="M-28 167C-29 196-36 212-49 225V233H49V225C36 212 29 196 28 167Z" />
+      <rect x="-42" y="149" width="84" height="20" rx="10" />
+      <path d="M-49 232C-64 237-69 250-61 260H61C69 250 64 237 49 232Z" />
+      <path d="M-48 106L-38 117L-33 90L-13 119L0 78L13 119L33 90L38 117L48 106M-34 150H34M-32 169H32M-49 232H49" fill="none" stroke="#ffffff" stroke-width="3.5" />
+    </g>
+    <g id="black-rook" transform="translate(428 378)">
+      <path d="M-40 111C-32 151-33 192-49 217V228H49V217C33 192 32 151 40 111Z" />
+      <path d="M-55 64H-30V83H-11V64H11V83H30V64H55V105L41 116H-41L-55 105Z" />
+      <path d="M-49 228C-64 234-69 250-61 260H61C69 250 64 234 49 228Z" />
+      <path d="M-40 116H40M-49 228H49" fill="none" stroke="#ffffff" stroke-width="3.5" />
+    </g>
+    <g id="black-bishop" transform="translate(596 378)">
+      <circle cx="0" cy="48" r="13" />
+      <path d="M-27 153C-61 139-48 110-29 84C-20 72-9 62 0 55C9 62 20 72 29 84C48 110 61 139 27 153Z" />
+      <path d="M-24 168C-27 198-35 214-46 226V234H46V226C35 214 27 198 24 168Z" />
+      <rect x="-35" y="150" width="70" height="20" rx="10" />
+      <path d="M-46 233C-61 237-67 250-59 260H59C67 250 61 237 46 233Z" />
+      <path d="M15 89L-13 134M-28 151H28M-27 170H27M-46 233H46" fill="none" stroke="#ffffff" stroke-width="3.5" />
+    </g>
+    <g id="black-knight" transform="translate(764 378)">
+      <path d="M-12 60C27 54 60 82 68 119L59 117C73 137 76 158 72 177L64 173C66 195 57 215 43 230H-45C-62 214-44 190-24 168C-15 157-9 146-7 134L-25 137C-39 139-43 161-61 157C-76 154-81 143-73 130L-51 103C-39 84-36 75-22 68L-24 45C-6 50 1 62 2 73" />
+      <path d="M-45 232C-61 237-67 250-59 260H59C67 250 61 237 45 232Z" />
+      <path d="M2 73C37 81 56 114 53 153C52 184 37 211 49 230M-25 137C-13 139-2 131 1 121M-45 232H45" fill="none" stroke="#ffffff" stroke-width="3.5" />
+      <ellipse cx="-33" cy="100" rx="6" ry="4" transform="rotate(-35 -33 100)" fill="#ffffff" stroke="none" />
+    </g>
+    <g id="black-pawn" transform="translate(932 378)">
+      <path d="M-22 166C-23 193-30 214-44 227V234H44V227C30 214 23 193 22 166Z" />
+      <circle cx="0" cy="117" r="34" />
+      <rect x="-36" y="149" width="72" height="20" rx="10" />
+      <path d="M-44 233C-59 238-65 250-57 260H57C65 250 59 238 44 233Z" />
+      <path d="M-25 150Q0 159 25 150M-27 169H27M-44 233H44" fill="none" stroke="#ffffff" stroke-width="3.5" />
+    </g>
+  </g>
+</svg>

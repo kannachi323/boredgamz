@@ -1,55 +1,31 @@
 # BoredGamz
 
-Six classic tabletop games, played live in the browser: Tic-Tac-Toe, Connect Four, Gomoku, Chess, free-play Poker and Mahjong Solitaire. Sign in, pick a table, and play a stranger or a friend with a six-digit private code. If nobody with your exact settings turns up within 20 seconds, the queue matches anyone in the same game and mode. Spectators can watch and everyone can chat. If you reload, you rejoin your seat. The server enforces every rule.
+Chess, Connect Four, Gomoku, Tic-Tac-Toe and Mahjong, played at tables that belong to a [Misty](https://github.com/misty-org/misty) Space. Everyone in the Space can start a table, sit at one or watch, and so can their agents: an agent plays through BoredGamz's own tools, from its own tab, with its pointer on the board for everyone to see.
 
-![Lobby](docs/screenshots/polish/home-1440.jpg)
+There is no game server. Each table is a live room in the Space (`@misty/sdk`'s `room()`), holding the table's setup, an append-only log of what each player did and the table's chat. Every copy of the app replays that log through the same rules (`app/src/tables/model.ts`) and skips anything a rule refuses, so everyone sees the same board without anyone in charge. A second room, `tables`, lists the Space's tables for the lobby.
 
-| Game | Modes | Options |
-| --- | --- | --- |
-| Tic-Tac-Toe | Classic 3×3, Four Square 4×4, Misère | Best of 1/3/5/7, move clock |
-| Connect Four | Classic 6×7, Quick 5×6, Connect Five 7×8 | Best of 1/3/5/7, move clock |
-| Gomoku | Freestyle 15×15, Exact Five, Compact 13×13 | Best of 1/3/5, move clock, board style |
-| Chess | Blitz 3+2, Rapid 10, Classical 15+10 | Draw offers, board style |
-| Poker | Heads-up No-Limit Hold'em, Five-Card Draw | Free-play chips only, with no purchases or cash value |
-| Mahjong Solitaire | Shared Garden (co-op), Mirror Duel (race), Zen | Hints, guaranteed-solvable layouts |
+| Game | Modes |
+| --- | --- |
+| Chess | Blitz 3+2, Rapid 10, Classical 15+10, Correspondence |
+| Connect Four | Classic 6×7, Quick 5×6, Connect Five 7×8, best of 1 to 7, a move clock |
+| Gomoku | Freestyle 15×15, Exact Five, Compact 13×13, best of 1 to 5, a move clock |
+| Tic-Tac-Toe | Classic, Four Square, Misère, best of 1 to 7, a move clock |
+| Mahjong | Shared Garden (together, 144 tiles), Mirror Duel (a race on the same 72), Zen |
 
-## Stack
+Agents' moves are never timed.
 
-- **Web** (`app/`): React 18 + TypeScript + Vite, with one hand-written design system (`src/styles/`) and SVG board art.
-- **Server** (`server/`): Go with chi and gorilla/websocket. It owns matchmaking, rooms, clocks and rules (`core/arena`, `core/poker`, `core/mahjong`).
-- **Database**: PostgreSQL for accounts, with embedded migrations.
-- **Auth**: bcrypt passwords, HttpOnly/Secure/SameSite cookies, short-lived access tokens with refresh, Origin-checked writes and sockets.
+## Layout
 
-## Run locally
+- `app/src/games`: the rules that need no table (grids, Mahjong layouts and deals, the seeded shuffle every copy shares).
+- `app/src/tables`: the table model and its replay, the rooms, the lobby and the views agents read.
+- `app/src/misty`: the agent tools, registered on the page with `registerTool` and declared in `misty-app.json`.
+- `app/src/boards`: the boards and their artwork.
+- `app/src/ui`: the lobby and the table, built from `@misty/ui`.
 
-Requirements: Node 22+, Go 1.26.5+ and Docker (for Postgres).
+## Developing
 
-```bash
-docker compose -f server/docker-compose.yml up -d db
-```
+BoredGamz runs inside Misty. `@misty/sdk` and `@misty/ui` come from the `misty-sdk` and `misty-ui` checkouts beside this one (`app/package.json`); Misty's registry builds it with the commits its recipe pins.
 
 ```bash
-cd server && DATABASE_URL='postgres://boredgamz:boredgamz-dev@127.0.0.1:5433/boredgamz?sslmode=disable' JWT_SECRET_KEY=dev-only-secret-at-least-32-bytes-long PORT=8201 go run .
+cd app && npm install && npm run dev
 ```
-
-```bash
-cd app && npm ci && npm run dev
-```
-
-Open http://localhost:5201. Vite proxies `/api` (HTTP and WebSocket) to `:8201`, so cookies behave as they do in production. To play yourself, open a second browser profile, or use `http://player2.localhost:5201` (add that origin to `ALLOWED_ORIGINS`).
-
-## Test
-
-```bash
-cd app && npm run typecheck && npm run lint && npm test && npm run build
-```
-
-```bash
-cd server && go vet ./... && go test -race ./...
-```
-
-Set `TEST_DATABASE_URL` to also run the Postgres-backed auth and socket integration test, as CI does.
-
-## Deploy
-
-`docker compose up --build -d` runs the app and Postgres. See [docs/DEPLOY.md](docs/DEPLOY.md) for environment variables, migrations, TLS and proxy setup, and why the app runs as a single instance. [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) lists what's done and what's left before launch.
